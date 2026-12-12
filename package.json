@@ -1,0 +1,25 @@
+{
+  "name": "tema-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/David-ss30/tema-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/David-ss30/tema-api/issues"
+  },
+  "homepage": "https://github.com/David-ss30/tema-api#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.26.6"
+  }
+}
