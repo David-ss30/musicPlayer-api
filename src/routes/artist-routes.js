@@ -1,10 +1,4 @@
-import {
-    getArtists,
-    getArtistById,
-    createArtist,
-    updateArtist,
-    deleteArtist
-} from "../controllers/artist-controller.js";
+import {getArtists, getArtistById, createArtist, updateArtist, deleteArtist} from "../controllers/artist-controller.js";
 
 export const artistRoutes = [
     {

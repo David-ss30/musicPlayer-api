@@ -1,12 +1,4 @@
-import {
-    getSongs,
-    getSongsWithArtist,
-    getSongById,
-    streamSong,
-    createSong,
-    updateSong,
-    deleteSong
-} from "../controllers/song-controller.js";
+import {getSongs, getSongsWithArtist, getSongById, streamSong, createSong, updateSong, deleteSong} from "../controllers/song-controller.js";
 
 export const songRoutes = [
     {
