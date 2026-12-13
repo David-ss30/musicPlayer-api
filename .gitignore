@@ -1,4 +1,8 @@
-node_modules
+# Dependências
+node_modules/
 
+# Variáveis de ambiente
 .env
 
+# Arquivos de áudio
+storage/*.mp3
