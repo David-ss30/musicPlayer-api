@@ -453,6 +453,6 @@ Estrutura **linguagem-de-servidor**. Disponível em: https://github.com/professo
 ```
 ANTHROPIC. Claude (Claude Opus 5.5). Ferramenta de inteligência artificial generativa.
 Data de uso: 12 dez. 2026.
-Finalidade: Correção de erros na escrita e otimização do codigo, criação da documentação com base no exemplo "linguagem-de-servidor", criação de metodos não conhecidos e testes da api.
+Finalidade: Correção de erros na escrita e otimização do codigo, criação da documentação com base no exemplo "linguagem-de-servidor", criação de metodos não conhecidos, criação do arquivo der(Não consegui criar pelo workbeanch) e testes da api.
 Arquivos impactados: Todo o documento.
 ```

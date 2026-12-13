@@ -1,10 +1,995 @@
 {
     "clientName": "Thunder Client",
-    "collectionName": "thunder",
-    "collectionId": "fb334e72-644b-4ebb-9edf-437892d0ba93",
-    "dateExported": "2026-12-12T23:44:23.145Z",
+    "collectionName": "Music Player API",
+    "collectionId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+    "dateExported": "2026-12-13T00:13:33.084Z",
     "version": "1.4",
-    "folders": [],
-    "requests": [],
-    "ref": "1l0fIjEpPV0vK8zp_pXF1xT64BybFRtM4RfmyK1VXBTLSKPnc-KZZfKr296NFCdTP4h7L4C5fYInhtr57xjpgg"
+    "folders": [
+        {
+            "_id": "defc3032-9dfb-4624-91c9-a35d263e5247",
+            "name": "Auth",
+            "containerId": "",
+            "created": "2026-12-13T00:13:33.084Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Artists",
+            "containerId": "",
+            "created": "2026-12-13T00:13:33.084Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Songs",
+            "containerId": "",
+            "created": "2026-12-13T00:13:33.084Z",
+            "sortNum": 30000
+        },
+        {
+            "_id": "518ec5f5-118b-45b2-9307-4bddc925d3f6",
+            "name": "General",
+            "containerId": "",
+            "created": "2026-12-13T00:13:33.084Z",
+            "sortNum": 40000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "a96f0bb2-86f0-4705-a2b8-4aea4d7020c2",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "defc3032-9dfb-4624-91c9-a35d263e5247",
+            "name": "Register",
+            "url": "{{baseUrl}}/auth/register",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Maria Silva\",",
+                    "  \"email\": \"maria@example.com\",",
+                    "  \"password\": \"secret123\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                }
+            ]
+        },
+        {
+            "_id": "f01d6872-cce4-4a17-9f8a-a45ac9017cd3",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "defc3032-9dfb-4624-91c9-a35d263e5247",
+            "name": "Register - email already registered (409)",
+            "url": "{{baseUrl}}/auth/register",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Maria Silva\",",
+                    "  \"email\": \"maria@example.com\",",
+                    "  \"password\": \"secret123\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "f1e9e9ab-c59c-49ca-859b-01caff059ec1",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "defc3032-9dfb-4624-91c9-a35d263e5247",
+            "name": "Register - invalid data (400)",
+            "url": "{{baseUrl}}/auth/register",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"\",",
+                    "  \"email\": \"invalid\",",
+                    "  \"password\": \"123\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "2452ce45-7faa-46b3-aa47-32358c7a9530",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "defc3032-9dfb-4624-91c9-a35d263e5247",
+            "name": "Login - admin",
+            "url": "{{baseUrl}}/auth/login",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"email\": \"admin@example.com\",",
+                    "  \"password\": \"admin123\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{adminToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "46ef4cb3-30a3-408d-b238-c2abf57d4bdc",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "defc3032-9dfb-4624-91c9-a35d263e5247",
+            "name": "Login - user",
+            "url": "{{baseUrl}}/auth/login",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"email\": \"user@example.com\",",
+                    "  \"password\": \"user1234\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{userToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "4612357e-cf55-45f4-bbc8-6a80a0336d9b",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "defc3032-9dfb-4624-91c9-a35d263e5247",
+            "name": "Login - wrong password (401)",
+            "url": "{{baseUrl}}/auth/login",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"email\": \"admin@example.com\",",
+                    "  \"password\": \"wrong-password\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                }
+            ]
+        },
+        {
+            "_id": "bd42a0f7-ff1f-4493-888b-f6783d870a31",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "List artists",
+            "url": "{{baseUrl}}/artists",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "19bbe03a-daa4-462b-a1c3-9ba1a784441d",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Get artist by id",
+            "url": "{{baseUrl}}/artists/1",
+            "method": "GET",
+            "sortNum": 80000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "888c1329-175f-46c3-bed2-e8988bd71c3c",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Get artist - not found (404)",
+            "url": "{{baseUrl}}/artists/9999",
+            "method": "GET",
+            "sortNum": 90000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "6b3c9c39-b5e2-4496-a58e-230f0f464170",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Create artist",
+            "url": "{{baseUrl}}/artists",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Tim Maia\",",
+                    "  \"country\": \"Brasil\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                }
+            ]
+        },
+        {
+            "_id": "187584fb-73a4-400c-979f-6c8c5f050535",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Create artist - invalid data (400)",
+            "url": "{{baseUrl}}/artists",
+            "method": "POST",
+            "sortNum": 110000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "7da6a7c3-66db-4352-a88f-c72220972bdf",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Create artist - without login (401)",
+            "url": "{{baseUrl}}/artists",
+            "method": "POST",
+            "sortNum": 120000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Tim Maia\",",
+                    "  \"country\": \"Brasil\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                }
+            ]
+        },
+        {
+            "_id": "fbf8a1cb-9d5c-48e6-b072-ba8875d6c067",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Create artist - without permission (403)",
+            "url": "{{baseUrl}}/artists",
+            "method": "POST",
+            "sortNum": 130000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Tim Maia\",",
+                    "  \"country\": \"Brasil\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{userToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ]
+        },
+        {
+            "_id": "91b3e497-da22-45b8-ad31-6b5f61c39165",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Update artist",
+            "url": "{{baseUrl}}/artists/5",
+            "method": "PUT",
+            "sortNum": 140000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Tim Maia\",",
+                    "  \"country\": \"Brazil\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "eeadb2dd-2230-4166-851d-02500aeb1d36",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Update artist - not found (404)",
+            "url": "{{baseUrl}}/artists/9999",
+            "method": "PUT",
+            "sortNum": 150000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Tim Maia\",",
+                    "  \"country\": \"Brazil\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "6b65a515-9feb-400f-992a-870170bb4b7f",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Delete artist - has songs (409)",
+            "url": "{{baseUrl}}/artists/1",
+            "method": "DELETE",
+            "sortNum": 160000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ]
+        },
+        {
+            "_id": "174ead9f-168a-40f5-b145-a357886d4137",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Delete artist",
+            "url": "{{baseUrl}}/artists/5",
+            "method": "DELETE",
+            "sortNum": 170000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "be81c662-e854-4edf-b90e-8a8e004d6c94",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Delete artist - not found (404)",
+            "url": "{{baseUrl}}/artists/9999",
+            "method": "DELETE",
+            "sortNum": 180000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "d30d4917-fc40-4884-ad2a-9c539ad62134",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "1e719a61-9c9b-4e19-96ae-8b421861453b",
+            "name": "Artists - method not allowed (405)",
+            "url": "{{baseUrl}}/artists",
+            "method": "PATCH",
+            "sortNum": 190000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "405"
+                }
+            ]
+        },
+        {
+            "_id": "c81031ab-172d-491f-8030-eda77d2638ec",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "List songs",
+            "url": "{{baseUrl}}/songs",
+            "method": "GET",
+            "sortNum": 200000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "8889225c-fc31-41d3-84a9-2de9f0a5d88b",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "List songs - filter by artist",
+            "url": "{{baseUrl}}/songs?artist=1",
+            "method": "GET",
+            "sortNum": 210000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "artist",
+                    "value": "1",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "c371372d-a76a-4ca8-a454-de7406860ee5",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "List songs - invalid filter (400)",
+            "url": "{{baseUrl}}/songs?artist=abc",
+            "method": "GET",
+            "sortNum": 220000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "artist",
+                    "value": "abc",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "81ea69a6-1bfe-4eae-84ab-42706ef0b874",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "List songs with artist (JOIN)",
+            "url": "{{baseUrl}}/songs/details",
+            "method": "GET",
+            "sortNum": 230000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "c8c89752-06e6-446d-826c-0500f0086c89",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Get song by id",
+            "url": "{{baseUrl}}/songs/1",
+            "method": "GET",
+            "sortNum": 240000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "45c5e9be-58fc-4558-babe-a3ff013ee2e5",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Get song - not found (404)",
+            "url": "{{baseUrl}}/songs/9999",
+            "method": "GET",
+            "sortNum": 250000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "f4689271-7fb8-4f47-a9f7-89d687e81527",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Create song",
+            "url": "{{baseUrl}}/songs",
+            "method": "POST",
+            "sortNum": 260000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"Sample Song\",",
+                    "  \"releaseYear\": 2020,",
+                    "  \"durationSeconds\": 180,",
+                    "  \"filePath\": \"storage/song-05.mp3\",",
+                    "  \"artistId\": 4",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                }
+            ]
+        },
+        {
+            "_id": "9facbcdf-abd5-40d6-b2a9-d8c12dbe6e26",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Create song - invalid data (400)",
+            "url": "{{baseUrl}}/songs",
+            "method": "POST",
+            "sortNum": 270000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"Sample Song\",",
+                    "  \"releaseYear\": 2020,",
+                    "  \"durationSeconds\": -5,",
+                    "  \"filePath\": \"storage/song-05.mp3\",",
+                    "  \"artistId\": 4",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "871de099-c6e7-4de8-8c88-0aa2b2449578",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Update song",
+            "url": "{{baseUrl}}/songs/5",
+            "method": "PUT",
+            "sortNum": 280000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"Sample Song (Remastered)\",",
+                    "  \"releaseYear\": 2020,",
+                    "  \"durationSeconds\": 180,",
+                    "  \"filePath\": \"storage/song-05.mp3\",",
+                    "  \"artistId\": 4",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "303fd578-b0a4-48c8-b46d-6ebd67cd60e1",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Update song - not found (404)",
+            "url": "{{baseUrl}}/songs/9999",
+            "method": "PUT",
+            "sortNum": 290000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"Sample Song\",",
+                    "  \"releaseYear\": 2020,",
+                    "  \"durationSeconds\": 180,",
+                    "  \"filePath\": \"storage/song-05.mp3\",",
+                    "  \"artistId\": 4",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "99b7ba4b-9c89-40f9-aaf5-7b61fa1a7800",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Play song (stream)",
+            "url": "{{baseUrl}}/songs/1/stream",
+            "method": "GET",
+            "sortNum": 300000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "cebd89b5-a42d-426e-ad85-aae2e0880c96",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Play song - not found (404)",
+            "url": "{{baseUrl}}/songs/9999/stream",
+            "method": "GET",
+            "sortNum": 310000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "b16c40cc-c5f8-4244-b40d-e1db35647119",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Delete song",
+            "url": "{{baseUrl}}/songs/5",
+            "method": "DELETE",
+            "sortNum": 320000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "711ef036-4d6b-4701-b3fb-1ced35244ba2",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Delete song - not found (404)",
+            "url": "{{baseUrl}}/songs/9999",
+            "method": "DELETE",
+            "sortNum": 330000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "e45882d3-8d26-48d8-a1b2-7ee9b4a09f77",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "d1271ab4-cbd4-475a-9eb2-90ddfd180f20",
+            "name": "Songs - method not allowed (405)",
+            "url": "{{baseUrl}}/songs/1",
+            "method": "PATCH",
+            "sortNum": 340000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "405"
+                }
+            ]
+        },
+        {
+            "_id": "85eed33b-dd1e-4d47-a161-ef42c4a70cff",
+            "colId": "d76cf367-4206-48f2-a5e8-482f9208a996",
+            "containerId": "518ec5f5-118b-45b2-9307-4bddc925d3f6",
+            "name": "Route not found (404)",
+            "url": "{{baseUrl}}/playlists",
+            "method": "GET",
+            "sortNum": 350000,
+            "created": "2026-12-13T00:13:33.084Z",
+            "modified": "2026-12-13T00:13:33.084Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        }
+    ]
 }

@@ -10,7 +10,7 @@ const SALT_ROUNDS = 10;
 const SESSION_DURATION_DAYS = 7;
 
 export async function register(req, res) {
-    const { name, email, password } = req.body;
+    const { name, email, password } = req.body ?? {};
 
     if (typeof name !== "string" || !name.trim()) {
         throw new HttpError(400, "Name is required");
@@ -44,7 +44,7 @@ export async function register(req, res) {
 }
 
 export async function login(req, res) {
-    const { email, password } = req.body;
+    const { email, password } = req.body ?? {};
 
     if (typeof email !== "string" || typeof password !== "string") {
         throw new HttpError(400, "Email and password are required");
